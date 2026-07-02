@@ -6,15 +6,7 @@ let Generated;
 })();
 
 const context = require('./context');
-const plans = require('./plans');
 const utils = require('./utils');
-
-const buyComment = 'Hi there :wave:\n\nUsing this App for a private organization repository requires a paid '
-  + 'subscription. \n\n'
-  + 'You can click `Edit your plan` on the Pull Request Size '
-  + '[GitHub Marketplace listing](https://github.com/marketplace/pull-request-size/) to upgrade.\n\n'
-  + 'If you are a non-profit organization or otherwise can not pay for such a plan, contact me by '
-  + '[creating an issue](https://github.com/noqcks/pull-request-size/issues)';
 
 async function addCommentIfDoesntExist(ctx, comment) {
   const { number } = ctx.payload.pull_request;
@@ -35,16 +27,7 @@ async function addCommentIfDoesntExist(ctx, comment) {
   }
 }
 
-async function hasValidSubscriptionForRepo(app, ctx) {
-  if (context.isPrivateOrgRepo(ctx)) {
-    const isProPlan = await plans.isProPlan(app, ctx);
-    if (!isProPlan) {
-      await addCommentIfDoesntExist(ctx, buyComment);
-      app.log('Added comment to buy Pro Plan');
-      return false;
-    }
-    return true;
-  }
+async function hasValidSubscriptionForRepo() {
   return true;
 }
 
